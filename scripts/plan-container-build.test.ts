@@ -19,12 +19,22 @@ void test("container decisions skip unchanged inputs, explain every change and p
 			const result = spawnSync("bash", [fileURLToPath(new URL("./plan-container-build.sh", import.meta.url))], {
 				encoding: "utf8",
 				env: {
-					...process.env, GITHUB_OUTPUT: output, GITHUB_STEP_SUMMARY: summary,
-					RELEASE_REQUESTED: "false", RELEASE_VERSION: "1.7.5",
-					PREVIOUS_FOUND: "true", PREVIOUS_VERSION: "1.7.5.0.0", PREVIOUS_RELEASE_VERSION: "1.7.5",
-					PREVIOUS_BASE_DIGEST: "sha256:base", CURRENT_BASE_DIGEST: "sha256:base",
-					PREVIOUS_LIBATION_SHA256: "libation", CURRENT_LIBATION_SHA256: "libation", CURRENT_LIBATION_VERSION: "14.2.5",
-					APT_UPGRADE_COUNT: "0", APT_CHECKED: "success", ...overrides,
+					...process.env,
+					GITHUB_OUTPUT: output,
+					GITHUB_STEP_SUMMARY: summary,
+					RELEASE_REQUESTED: "false",
+					RELEASE_VERSION: "1.7.5",
+					PREVIOUS_FOUND: "true",
+					PREVIOUS_VERSION: "1.7.5.0.0",
+					PREVIOUS_RELEASE_VERSION: "1.7.5",
+					PREVIOUS_BASE_DIGEST: "sha256:base",
+					CURRENT_BASE_DIGEST: "sha256:base",
+					PREVIOUS_LIBATION_SHA256: "libation",
+					CURRENT_LIBATION_SHA256: "libation",
+					CURRENT_LIBATION_VERSION: "14.2.5",
+					APT_UPGRADE_COUNT: "0",
+					APT_CHECKED: "success",
+					...overrides,
 				},
 			})
 

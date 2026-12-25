@@ -62,7 +62,8 @@ void test("daily updates preserve dev dependencies and skip dev-only releases", 
 			mkdirSync(join(dir, "projects/app"), { recursive: true })
 			const pkg = { name: "fixture", version: "1.0.0.1", private: true, workspaces: ["projects/*"], scripts: { postinstall: "touch installed-marker" } }
 			const app = {
-				name: "fixture-app", version: "1.0.0",
+				name: "fixture-app",
+				version: "1.0.0",
 				...(production && { dependencies: { "fixture-runtime": "1.0.0" }, optionalDependencies: { "@fixture/optional": "^1.0.0" } }),
 				devDependencies: { "fixture-lint": "^1.0.0", "fixture-build": "^1.0.0" },
 			}
@@ -76,7 +77,9 @@ void test("daily updates preserve dev dependencies and skip dev-only releases", 
 				}
 
 				packages[`node_modules/${dependency}`] = {
-					version: "1.0.0", resolved: `${registry}/${dependency}/-/1.0.0.tgz`, integrity: `sha512-${Buffer.from("1.0.0").toString("base64")}`,
+					version: "1.0.0",
+					resolved: `${registry}/${dependency}/-/1.0.0.tgz`,
+					integrity: `sha512-${Buffer.from("1.0.0").toString("base64")}`,
 					...(dev && { dev: true }),
 					...(dependency === "@fixture/optional" && { optional: true }),
 					...(dependency === "fixture-runtime" && { dependencies: { "fixture-leaf": "^1.0.0" } }),

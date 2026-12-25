@@ -4,7 +4,7 @@
 	"dependencies": {
 		"@books/shared": "file:../shared",
 		"@fastify/multipart": "^10.1.6",
-		"@fastify/static": "^10.1.8",
+		"@fastify/static": "^11.0.0",
 		"async-mutex": "^0.5.0",
 		"bcrypt": "^6.0.0",
 		"chokidar": "^6.0.0",
@@ -13,7 +13,7 @@
 		"ffmpeg-ffprobe-static": "^6.1.2-rc.1",
 		"node-pty": "^1.1.0",
 		"node-taglib-sharp": "^6.0.3",
-		"nodemailer": "^10.2.1",
+		"nodemailer": "^11.1.0",
 		"sanitize-filename": "^1.6.4",
 		"unzipper": "^0.12.5"
 	},

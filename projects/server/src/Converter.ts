@@ -537,24 +537,29 @@ export default class Converter {
 
 		if (skipSecondsFromEnd) {
 			const probeArgs = [
-				"-activation_bytes", encryptionKey,
-				"-v", "error",
+				"-activation_bytes",
+				encryptionKey,
+				"-v",
+				"error",
 				"-show_entries",
 				"format=duration",
-				"-of", "csv=p=0",
+				"-of",
+				"csv=p=0",
 				`"${inputFilePath}"`,
 			]
 
 			outputDuration = parseFloat(await this.runFfprobe(inputFilePath, probeArgs)) - skipSecondsFromEnd - 2
 		}
 
-		const args = ["-activation_bytes", encryptionKey,
-			"-ss", "00:00:02", // Skip the first 2 seconds so we don't have to hear "This is audible"
-		]
+		// Skip the first 2 seconds so we don't have to hear "This is audible".
+		const args = ["-activation_bytes", encryptionKey, "-ss", "00:00:02"]
 
 		args.push(
-			"-i", `"${inputFilePath}"`,
-			"-map", "0:a", "-c copy", // copy the audio stream only to the m4b file
+			"-i",
+			`"${inputFilePath}"`,
+			"-map",
+			"0:a",
+			"-c copy", // copy the audio stream only to the m4b file
 		)
 
 		if (outputDuration) {

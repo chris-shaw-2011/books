@@ -72,9 +72,18 @@ void test("selected series destinations and custom reading orders are sent for i
 })
 
 const snapshot = (extra: Partial<AudibleImportSnapshot> = {}): AudibleImportSnapshot => ({
-	id: "session", phase: "downloading", operation: "Downloading", currentTitle: "Book one",
-	total: 3, skipped: 0, downloaded: 1, failed: 0, remaining: 2,
-	books: [new AudibleImportBook({ id: "one", name: "Book one", asin: "ASIN1", importStatus: "complete" })], activity: [], ...extra,
+	id: "session",
+	phase: "downloading",
+	operation: "Downloading",
+	currentTitle: "Book one",
+	total: 3,
+	skipped: 0,
+	downloaded: 1,
+	failed: 0,
+	remaining: 2,
+	books: [new AudibleImportBook({ id: "one", name: "Book one", asin: "ASIN1", importStatus: "complete" })],
+	activity: [],
+	...extra,
 })
 
 void test("Audible responses restore books in progress snapshots", () => {
@@ -133,8 +142,12 @@ void test("Audible API methods use the expected routes and request bodies", asyn
 		assert.ok(response instanceof AudibleImportResponse)
 		assert.ok((response.snapshot && audibleBooks(response.snapshot.books)[0]) instanceof Book)
 		assert.deepEqual(calls.map(call => [call.url, call.init?.method]), [
-			["/audible/status", "GET"], ["/audible/start", "POST"], ["/audible/redirect", "POST"],
-			["/audible/select", "POST"], ["/audible/cancel", "POST"], ["/audible/review", "POST"],
+			["/audible/status", "GET"],
+			["/audible/start", "POST"],
+			["/audible/redirect", "POST"],
+			["/audible/select", "POST"],
+			["/audible/cancel", "POST"],
+			["/audible/review", "POST"],
 		])
 		assert.equal(calls[0]?.init?.signal, signal)
 		assert.deepEqual(calls.slice(1).map((call): unknown => {

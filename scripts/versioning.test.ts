@@ -17,10 +17,16 @@ void test("code versions keep three parts and automatic dependency revisions use
 		mkdirSync(repo)
 		const output = join(root, "output")
 		const env = {
-			...process.env, GITHUB_OUTPUT: output, GITHUB_STEP_SUMMARY: join(root, "summary"), GITHUB_EVENT_NAME: "push",
-			GIT_CONFIG_GLOBAL: "/dev/null", GIT_CONFIG_NOSYSTEM: "1",
-			GIT_AUTHOR_NAME: "Test", GIT_AUTHOR_EMAIL: "test@example.invalid",
-			GIT_COMMITTER_NAME: "Test", GIT_COMMITTER_EMAIL: "test@example.invalid",
+			...process.env,
+			GITHUB_OUTPUT: output,
+			GITHUB_STEP_SUMMARY: join(root, "summary"),
+			GITHUB_EVENT_NAME: "push",
+			GIT_CONFIG_GLOBAL: "/dev/null",
+			GIT_CONFIG_NOSYSTEM: "1",
+			GIT_AUTHOR_NAME: "Test",
+			GIT_AUTHOR_EMAIL: "test@example.invalid",
+			GIT_COMMITTER_NAME: "Test",
+			GIT_COMMITTER_EMAIL: "test@example.invalid",
 		}
 		const run = (command: string, args: string[]) => {
 			const result = spawnSync(command, args, { cwd: repo, env, encoding: "utf8" })
@@ -69,18 +75,27 @@ void test("code versions keep three parts and automatic dependency revisions use
 		setVersion("1.7.0")
 		commit("code release")
 		assert.deepEqual(tag(true), {
-			"changed": "true", "version": "1.7.0", "build-version": "1.7.0", "release-name": "Release 1.7.0 — new application version",
+			"changed": "true",
+			"version": "1.7.0",
+			"build-version": "1.7.0",
+			"release-name": "Release 1.7.0 — new application version",
 		})
 		assert.match(readFileSync(env.GITHUB_STEP_SUMMARY, "utf8"), /tagging and container publication requested/)
 		assert.equal(git("tag", "--list"), "", "checking a version must not create local tags")
 		assert.equal(git("ls-remote", "--tags", "origin"), "", "checking a version must not push tags")
 		assert.deepEqual(tag(), { changed: "true", version: "1.7.0" })
 		assert.deepEqual(tag(true), {
-			"changed": "false", "version": "1.7.0", "build-version": "", "release-name": "Release container — skipped, version 1.7.0 unchanged",
+			"changed": "false",
+			"version": "1.7.0",
+			"build-version": "",
+			"release-name": "Release container — skipped, version 1.7.0 unchanged",
 		})
 		assert.match(readFileSync(env.GITHUB_STEP_SUMMARY, "utf8"), /publishing are skipped/)
 		assert.deepEqual(tag(true, "workflow_dispatch"), {
-			"changed": "false", "version": "1.7.0", "build-version": "1.7.0", "release-name": "Rebuild 1.7.0 — keep existing application tag",
+			"changed": "false",
+			"version": "1.7.0",
+			"build-version": "1.7.0",
+			"release-name": "Rebuild 1.7.0 — keep existing application tag",
 		})
 		assert.match(readFileSync(env.GITHUB_STEP_SUMMARY, "utf8"), /Using the existing application tag/)
 		assert.deepEqual(tag(), { changed: "false", version: "1.7.0" })

@@ -78,8 +78,7 @@ const ItemListTabs = ({ items }: ItemListTabsProps) => {
 	}
 	else {
 		const tabsMap = new Map<Status, Directory>(StatusValues.map(s =>
-			[s, filter(items, s)],
-		))
+			[s, filter(items, s)]))
 		const selectedTabData = tabsMap.get(selectedTab)
 
 		if (!selectedTabData) {

@@ -55,12 +55,17 @@ void test("editing series moves a book into its new folder and preserves ASIN, t
 		Object.assign(updated, { name: "02.5 - First", folderPath: "/Custom series", seriesOrder: 2.5 })
 		const invalidEdits = [
 			...[-1, null, "2.5", "1-3"].map(seriesOrder => ({ seriesOrder })),
-			{ series: 12 }, { author: [] }, { year: 2020.5 }, { year: "2020" }, { id: "" },
+			{ series: 12 },
+			{ author: [] },
+			{ year: 2020.5 },
+			{ year: "2020" },
+			{ id: "" },
 		]
 
 		for (const changes of invalidEdits) {
 			const rejected: Awaited<ReturnType<typeof server.inject>> = await server.inject({
-				method: "POST", url: "/updateBook",
+				method: "POST",
+				url: "/updateBook",
 				headers: { cookie: `loginCookie=${encodeURIComponent(JSON.stringify(token))}` },
 				payload: { newBook: { ...updated.toJSON(), ...changes } },
 			})
@@ -72,7 +77,8 @@ void test("editing series moves a book into its new folder and preserves ASIN, t
 		}
 
 		const response = await server.inject({
-			method: "POST", url: "/updateBook",
+			method: "POST",
+			url: "/updateBook",
 			headers: { cookie: `loginCookie=${encodeURIComponent(JSON.stringify(token))}` },
 			payload: { newBook: updated },
 		})

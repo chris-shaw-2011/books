@@ -35,15 +35,19 @@
 	},
 	"type": "module",
 	"devDependencies": {
-		"@chris-shaw-2011/lint": "1.5.0",
+		"@chris-shaw-2011/lint": "1.5.2",
 		"concurrently": "^10.0.6",
 		"source-map-explorer": "^2.5.3",
-		"ttsc": "^0.35.0",
+		"ttsc": "^0.41.2",
 		"typescript": "^7.0.2"
 	},
 	"overrides": {
 		"node-taglib-sharp": {
 			"uuid": "11.1.1"
+		},
+		"@tsjam/typed-scss-modules": {
+			"esbuild": "0.28.2",
+			"glob": "^14.0.9"
 		}
 	},
 	"allowScripts": {
@@ -51,10 +55,10 @@
 		"utimes@5.2.1": true,
 		"ffmpeg-static@5.3.0": true,
 		"ffmpeg-ffprobe-static@6.1.2-rc.1": true,
-		"esbuild@0.27.7": true,
+		"esbuild@0.28.2": true,
 		"@parcel/watcher@2.6.0": true,
 		"fsevents@2.3.3": true,
-		"@bufbuild/buf@1.75.0": true,
+		"@bufbuild/buf@1.76.0": true,
 		"node-pty": true
 	}
 }

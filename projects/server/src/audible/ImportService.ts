@@ -675,7 +675,8 @@ export const validateM4b = async (file: string) => {
 		ffprobePath,
 	} = await import("ffmpeg-ffprobe-static")
 	const {
-		stdout, stderr,
+		stdout,
+		stderr,
 	} = await promisify(execFile)(process.env.FFPROBE_PATH ?? ffprobePath ?? "ffprobe", ["-v", "error", "-show_format", "-show_streams", "-show_chapters", "-count_packets", "-of", "json", file], {
 		maxBuffer: 8 * 1024 * 1024,
 	})

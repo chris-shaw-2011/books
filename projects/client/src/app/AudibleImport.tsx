@@ -32,10 +32,10 @@ const mergeAudibleImportState = (previous: AudibleImportState | undefined, next:
 
 const mergeProgress = (previous: AudibleImportSnapshot | undefined, next: AudibleImportSnapshot) => ({
 	snapshot:
-	{
-		...next,
-		...(next.phase === "authenticating" && previous?.id === next.id && previous.loginUrl && { loginUrl: previous.loginUrl }),
-	},
+		{
+			...next,
+			...(next.phase === "authenticating" && previous?.id === next.id && previous.loginUrl && { loginUrl: previous.loginUrl }),
+		},
 })
 
 interface ProgressCallbacks {

@@ -63,8 +63,8 @@ export function watchBookFiles(baseBooksPath: string) {
 			pollInterval: 1000,
 		},
 		ignorePermissionErrors: true,
-		usePolling: shouldUsePolling(baseBooksPath),
-		interval: DefaultPollingInterval,
-		binaryInterval: DefaultPollingInterval,
+		backend: shouldUsePolling(baseBooksPath) ? "polling" : "auto",
+		pollingInterval: DefaultPollingInterval,
+		pollingBinaryInterval: DefaultPollingInterval,
 	})
 }
